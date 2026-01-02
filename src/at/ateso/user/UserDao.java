@@ -1,4 +1,6 @@
-package at.ateso;
+package at.ateso.user;
+
+import at.ateso.Gender;
 
 import java.util.UUID;
 

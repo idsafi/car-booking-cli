@@ -1,6 +1,7 @@
-package at.ateso;
+package at.ateso.user;
 
-import java.time.LocalDate;
+import at.ateso.Gender;
+
 import java.util.Objects;
 import java.util.UUID;
 
