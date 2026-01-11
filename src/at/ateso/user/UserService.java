@@ -12,55 +12,42 @@ public class UserService {
 
     private CarService carService;
     private BookingService bookingService;
-    private UserDao userDao;
+    private User[] users;
 
     public UserService(){
-        this.carService = new CarService();
-        this.bookingService = new BookingService();
-        this.userDao = new UserDao();
-        Car tiguan = new Car(202501, "VW Tiguan", Engine.DIESEL);
-        Car porsche = new Car(202502, "Porsche Panamera", Engine.PETROL);
-        Car tesla = new Car(202503, "Tesla", Engine.ELECTRIC);
-        carService.addCar(tiguan);
-        carService.addCar(porsche);
-        carService.addCar(tesla);
-        carService.addToRentable(tiguan);
-        carService.addToRentable(tesla);
+        UserDao userDao = new UserDao();
+        users = userDao.getUsers();
     }
 
     //rent a car
-    public void rentCar(UUID uuid, String carName){
-        //check if car is rentable
-        if(carService.isCarRentable(carName)){
+    public int rentCar(UUID uuid, int regNumber, CarService carService, BookingService bookingService){
+        //check if car is available
+        if(carService.isCarAvailable(regNumber)){
+            //fetch car & user
+            Car car = carService.returnCar(regNumber);
+            User user = getUser(uuid);
             //book the car
-            bookingService.addBooking(uuid, carName);
+            int refNumber = bookingService.addBooking(user, car, false);
+            //mark car as rented
+            if(refNumber >= 0){
+                carService.carIsRented(regNumber);
+                return refNumber;
+            }
         }
+        return -1;
     }
 
-    //return the rented car
-    public void returnCar(UUID uuid, String carName){
-        //check if car is rented
-        if(carService.isCarRented(carName)){
-            //end car booking
-            bookingService.deleteBooking(uuid, carName);
+    public User getUser(UUID uuid){
+        for (int i = 0; i < users.length; i++) {
+            if(users[i] != null && users[i].getUid().equals(uuid)){
+                return users[i];
+            }
         }
-    }
-
-    //show all bookings
-    public Booking[] getBookings(){
-        return bookingService.getBookings();
-    }
-
-    public Car[] getRentableCars(){
-        return carService.getRentableCars();
-    }
-
-    public Car[] getRentedCars(){
-        return carService.getRentedCars();
+        return null;
     }
 
     public User[] getUsers(){
-        return userDao.getUsers();
+        return users;
     }
 
 }

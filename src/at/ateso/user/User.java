@@ -7,20 +7,11 @@ import java.util.UUID;
 
 public class User {
     private UUID uid;
-    private String firstName;
-    private String lastName;
-    private Gender gender;
+    private String name;
 
-    public User(UUID uid, String firstName, String lastName, Gender gender){
+    public User(UUID uid, String name){
         this.uid = uid;
-        this.firstName = firstName;
-        this.lastName = lastName;
-        this.gender = gender;
-    }
-
-    public User(UUID uid, String firstName){
-        this.uid = uid;
-        this.firstName = firstName;
+        this.name = name;
     }
 
     public UUID getUid() {
@@ -31,40 +22,31 @@ public class User {
         this.uid = uid;
     }
 
-    public String getLastName() {
-        return lastName;
+    public String getName() {
+        return name;
     }
 
-    public void setLastName(String lastName) {
-        this.lastName = lastName;
+    public void setName(String name) {
+        this.name = name;
     }
 
-    public String getFirstName() {
-        return firstName;
-    }
-
-    public void setFirstName(String firstName) {
-        this.firstName = firstName;
-    }
-
-    public Gender getGender() {
-        return gender;
-    }
-
-    public void setGender(Gender gender) {
-        this.gender = gender;
+    @Override
+    public String toString() {
+        return "User{" +
+                "uid=" + uid +
+                ", name='" + name + '\'' +
+                '}';
     }
 
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
         User user = (User) o;
-        return Objects.equals(uid, user.uid) && Objects.equals(firstName, user.firstName) && Objects.equals(lastName, user.lastName) && gender == user.gender;
+        return Objects.equals(uid, user.uid) && Objects.equals(name, user.name);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(uid, firstName, lastName, gender);
+        return Objects.hash(uid, name);
     }
-
 }

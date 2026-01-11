@@ -7,9 +7,9 @@ public class CarDao {
 
     static {
         cars = new Car[]{
-                new Car(202501, "VW Tiguan", Engine.DIESEL),
-                new Car(202502, "Porsche Panamera", Engine.PETROL),
-                new Car(202503, "Tesla Model 3", Engine.ELECTRIC)
+                new Car(202501, 89.00, "TESLA", true),
+                new Car(202502, 50.00, "AUDI", false),
+                new Car(202503, 77.00, "MERCEDES", false)
         };
     }
 
